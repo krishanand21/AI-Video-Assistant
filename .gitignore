@@ -1,0 +1,49 @@
+﻿# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.sample
+
+# Python virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Python bytecode and test/tool caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Generated audio, video, and downloads
+/downloades/
+/downloads/
+*.wav
+*.mp3
+*.m4a
+*.mp4
+*.webm
+
+# Local vector database and generated application data
+/vector_db/
+/chroma_db/
+
+# Downloaded ML models and caches
+.cache/
+/huggingface/
+/whisper_models/
+
+# Streamlit local settings
+.streamlit/secrets.toml
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
