@@ -1,9 +1,10 @@
 from dotenv import load_dotenv
 from utils.audio_processor import process_input
-from core.transcriber import transcribe_all
+from core.transcriber import transcribe_all_with_timestamps
 from core.summarise import summarize, generate_title
 from core.extractor import extract_action_items, extract_key_decisions, extract_questions
-from core.rag_engine import build_rag_chain, ask_question
+from core.rag_engine import build_rag_chain_with_citations, ask_question
+from core.vector_store import build_vector_store_with_timestamps
 
 
 load_dotenv()
@@ -13,7 +14,8 @@ def run_pipeline(source :str, language :str = "english") -> dict:
 
     chunks = process_input(source)
 
-    transcript = transcribe_all(chunks,language)
+    segments = transcribe_all_with_timestamps(chunks, language=language)
+    transcript = " ".join(segment["text"] for segment in segments)
     print(f"raw transcription (first 300 characters ) {transcript[:300]}")
 
     title = generate_title(transcript)
@@ -25,7 +27,9 @@ def run_pipeline(source :str, language :str = "english") -> dict:
     decisions = extract_key_decisions(transcript)
     questions = extract_questions(transcript)
     
-    rag_chain = build_rag_chain(transcript)
+    video_url = source if source.startswith(("http://", "https://")) else None
+    vector_store = build_vector_store_with_timestamps(segments, source_url=video_url)
+    rag_chain = build_rag_chain_with_citations(vector_store)
 
     return {
         "title": title,
